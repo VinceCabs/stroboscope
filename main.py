@@ -14,9 +14,11 @@ pygame.display.set_caption("Stroboscope Effect")
 BLACK = (0, 0, 0)
 WHITE = (255, 255, 255)
 
+
 # Function to calculate the delay based on frequency
 def calculate_delay(frequency):
     return 1 / (2 * frequency)
+
 
 # Main function to run the stroboscope effect
 def stroboscope():
@@ -58,7 +60,9 @@ def stroboscope():
         screen.fill(color)
 
         # Render and display the frequency
-        frequency_text = font.render(f"Frequency: {frequency:.1f} Hz", True, WHITE if color == BLACK else BLACK)
+        frequency_text = font.render(
+            f"Frequency: {frequency:.1f} Hz", True, WHITE if color == BLACK else BLACK
+        )
         text_rect = frequency_text.get_rect()
         text_rect.bottomright = (screen_width - 10, screen_height - 10)
         screen.blit(frequency_text, text_rect)
@@ -69,6 +73,7 @@ def stroboscope():
         clock.tick(60)
 
     pygame.quit()
+
 
 if __name__ == "__main__":
     stroboscope()
